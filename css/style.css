@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+html { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
+body { margin: 0; background: #f4f7fb; color: #16324f; }
+header { background: #1b3a6b; color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
+header h1 { font-size: 18px; margin: 0; }
+header nav { margin-left: auto; display: flex; gap: 8px; }
+header nav button { font-size: 16px; padding: 8px 16px; border-radius: 8px; border: none; background: #2d5da3; color: #fff; }
+#model-status { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: #555; color: #fff; }
+#model-status[data-state="ready"] { background: #2e7d32; }
+#model-status[data-state="fallback"] { background: #b26a00; }
+main { padding: 12px; max-width: 860px; margin: 0 auto; }
+button { cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chips button { padding: 8px 14px; border-radius: 16px; border: 2px solid #1b3a6b; background: #fff; font-size: 15px; }
+.chips button.selected { background: #1b3a6b; color: #fff; }
+.chips button:disabled { opacity: .35; }
+.problem { font-size: 22px; min-height: 34px; }
+.answer { font-size: 20px; color: #2e7d32; }
+.cellboard { position: relative; background: #fff; border: 2px solid #1b3a6b; border-radius: 8px; max-width: 100%; box-sizing: border-box; }
+.cellgrid { position: absolute; inset: 0; display: grid; pointer-events: none; }
+.cell { border-right: 2px dashed #9db6d9; display: flex; align-items: center; justify-content: center;
+        font-size: inherit; color: #16324f; }
+.cell[data-row]:not([data-row="0"]) { border-top: 2px dashed #9db6d9; }
+.cell:last-child { border-right: none; }
+.cell.active { background: #eef5ff; }
+.cell.committed { color: #0b4f1e; font-weight: 700; }
+/* 畫布以正常文件流撐出高度, 依容器寬度等比縮放: 全部格子可見, 不靠捲軸 */
+.cellboard-canvas { position: static; display: block; width: 100%; height: auto; }
+#candidates { display: flex; gap: 8px; margin: 8px 0; min-height: 44px; }
+.candidate { font-size: 20px; padding: 6px 14px; border-radius: 8px; border: 2px solid #0b6bcb; background: #fff; }
+#palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.symbol-key { width: 44px; height: 44px; font-size: 20px; border-radius: 8px; border: 1px solid #7b8ea6; background: #fff; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.toolbar button { font-size: 17px; padding: 10px 18px; border-radius: 10px; border: none; background: #0b6bcb; color: #fff; }
+#feedback { font-size: 20px; min-height: 30px; }
+#feedback[data-verdict="correct"] { color: #2e7d32; }
+#feedback[data-verdict="wrong"], #feedback[data-verdict="error"] { color: #b3261e; }
+#feedback[data-verdict="incomplete"] { color: #b26a00; }
+#hint { font-size: 18px; background: #fff7e0; border-left: 4px solid #f0a500; padding: 8px 12px; margin: 8px 0; }
+#process { background: #eef9ee; border-left: 4px solid #2e7d32; padding: 8px 12px; margin: 8px 0; }
+#process li { font-size: 18px; list-style: none; }
+#exam-list .exam-q { background: #fff; border: 1px solid #c9d6e8; border-radius: 10px; padding: 12px; margin: 10px 0; }
+#exam-list .exam-q .q-nums { font-size: 22px; }
+#exam-list .exam-q[data-verdict="ok"] { border-color: #2e7d32; }
+#exam-list .exam-q[data-verdict="bad"] { border-color: #b3261e; }
+#exam-result { font-size: 22px; margin: 8px 0; }
+#visual { background: #fff; border-radius: 8px; min-height: 320px; }
+#visual svg { touch-action: none; }
+#visual-readout span { margin-right: 14px; font-size: 18px; }
+#visual-readout output { font-weight: 700; }
+@media print {
+  header, nav, .toolbar, #candidates, #palette, #hint, #process, #panel-practice, #panel-visual, #exam-result { display: none !important; }
+  #exam-list .exam-q { break-inside: avoid; }
+  /* 測驗卷作答板 2 列×20 格:列印時縮到頁寬, 不超出 A4 */
+  #exam-list .q-answer-pad canvas { width: 100% !important; height: auto !important; }
+}

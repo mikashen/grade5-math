@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年級手寫數學練習站</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/ort/ort.min.js"></script>
+<script type="module" src="js/app.js?v=6"></script>
+</head>
+<body>
+<header>
+  <h1>五年級手寫數學練習站</h1>
+  <span id="model-status" data-state="loading">模型載入中</span>
+  <nav>
+    <button id="tab-practice">練習</button>
+    <button id="tab-exam">測驗卷</button>
+    <button id="tab-visual">圖形探索</button>
+  </nav>
+</header>
+
+<main>
+<section id="panel-practice">
+  <div id="practice" data-state="idle">
+    <div id="unit-grid" class="chips"></div>
+    <div id="topic-grid" class="chips"></div>
+    <p id="problem-text" class="problem"></p>
+    <p id="problem-answer-text" class="answer" hidden></p>
+    <div id="problem-figure" hidden></div>
+    <div id="board"></div>
+    <div id="candidates"></div>
+    <div id="palette"></div>
+    <div class="toolbar">
+      <button id="btn-check">檢查</button>
+      <button id="btn-hint">提示</button>
+      <button id="btn-next">下一題</button>
+      <button id="btn-clear">清空</button>
+      <button id="btn-new">重新出題</button>
+      <button id="btn-edit">文字修正</button>
+      <button id="btn-show-answer">顯示正解</button>
+      <input id="cell-edit" type="text" inputmode="numeric" maxlength="1" hidden>
+      <button id="btn-edit-ok" hidden>確定</button>
+    </div>
+    <div id="feedback"></div>
+    <div id="hint" hidden></div>
+    <div id="process" hidden></div>
+  </div>
+</section>
+
+<section id="panel-exam" hidden>
+  <div class="toolbar">
+    <label>範圍
+      <select id="exam-scope">
+        <option value="mid">期中(第1~5單元)</option>
+        <option value="final">期末(第1~10單元)</option>
+        <option value="custom">自選單元</option>
+      </select>
+    </label>
+    <label>題數
+      <select id="exam-size">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+      </select>
+    </label>
+    <span id="exam-picks"></span>
+    <button id="btn-gen-exam">產生測驗卷</button>
+    <button id="btn-grade">批改</button>
+    <button id="btn-show-answers">顯示答案</button>
+    <button id="btn-print">列印</button>
+  </div>
+  <div id="exam-result" data-score="none"></div>
+  <div id="exam-list"></div>
+</section>
+
+<section id="panel-visual" hidden>
+  <div id="visual-controls" class="chips">
+    <button data-shape="triangle">三角形</button>
+    <button data-shape="parallelogram">平行四邊形</button>
+    <button data-shape="trapezoid">梯形</button>
+    <button data-shape="box">長方體</button>
+  </div>
+  <div id="visual"></div>
+  <div id="visual-readout">
+    <span>底:<output id="live-base"></output></span>
+    <span>高:<output id="live-height"></output></span>
+    <span>面積:<output id="live-area"></output></span>
+    <span>長:<output id="live-len"></output></span>
+    <span>寬:<output id="live-width"></output></span>
+    <span>高:<output id="live-tall"></output></span>
+    <span>體積:<output id="live-volume"></output></span>
+  </div>
+</section>
+</main>
+</body>
+</html>
